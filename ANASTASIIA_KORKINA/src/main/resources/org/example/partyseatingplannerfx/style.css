@@ -1,0 +1,226 @@
+/* Hintergrund der ganzen App */
+.root {
+    -fx-font-family: 'Segoe UI', Arial, sans-serif;
+    -fx-background-color: #f5f0e8;
+}
+
+.app-root {
+    -fx-alignment: top-center;
+    -fx-spacing: 6;
+    -fx-padding: 18;
+}
+
+.app-title {
+    -fx-font-size: 26;
+    -fx-font-weight: bold;
+    -fx-text-fill: #263238;
+    -fx-max-width: infinity;
+    -fx-alignment: center;
+}
+
+.app-subtitle {
+    -fx-font-size: 15;
+    -fx-text-fill: #5f6f75;
+    -fx-max-width: infinity;
+    -fx-alignment: center;
+}
+
+.guest-count-label {
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+    -fx-text-fill: #263238;
+    -fx-padding: 8 0 2 0;
+}
+
+/* Tisch Container - ROT */
+.table-card-1 {
+    -fx-background-color: #ff6b6b;
+    -fx-background-radius: 20;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 2, 2);
+    -fx-min-width: 220;
+    -fx-min-height: 260;
+}
+
+/* Tisch Container - BLAU */
+.table-card-2 {
+    -fx-background-color: #4ecdc4;
+    -fx-background-radius: 20;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 2, 2);
+    -fx-min-width: 220;
+    -fx-min-height: 260;
+}
+
+/* Tisch Container - GRÜN */
+.table-card-3 {
+    -fx-background-color: #45b7d1;
+    -fx-background-radius: 20;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 2, 2);
+    -fx-min-width: 220;
+    -fx-min-height: 260;
+}
+
+/* Tisch Container - GELB */
+.table-card-4 {
+    -fx-background-color: #f9ca24;
+    -fx-background-radius: 20;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 2, 2);
+    -fx-min-width: 220;
+    -fx-min-height: 260;
+}
+
+/* Tisch Container - LILA */
+.table-card-5 {
+    -fx-background-color: #dda0dd;
+    -fx-background-radius: 20;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 2, 2);
+    -fx-min-width: 220;
+    -fx-min-height: 260;
+}
+
+/* Tisch Container - ORANGE */
+.table-card-6 {
+    -fx-background-color: #f39c12;
+    -fx-background-radius: 20;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 2, 2);
+    -fx-min-width: 220;
+    -fx-min-height: 260;
+}
+
+/* Tisch Container - PINK */
+.table-card-7 {
+    -fx-background-color: #fd79a8;
+    -fx-background-radius: 20;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 2, 2);
+    -fx-min-width: 220;
+    -fx-min-height: 260;
+}
+
+/* Teller Icon */
+.plate-icon {
+    -fx-font-size: 32;
+    -fx-text-fill: white;
+}
+
+/* Runde Sitzordnung innerhalb einer Tischkarte */
+.round-table-layout {
+    -fx-min-width: 200;
+    -fx-pref-width: 200;
+    -fx-max-width: 200;
+    -fx-min-height: 170;
+    -fx-pref-height: 170;
+    -fx-max-height: 170;
+}
+
+/* Tisch Titel */
+.table-title {
+    -fx-font-size: 16;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+/* Gast Blase - Kreisform */
+.guest-bubble {
+    -fx-background-color: white;
+    -fx-background-radius: 30;
+    -fx-padding: 8 0 8 0;
+    -fx-font-weight: bold;
+    -fx-font-size: 13;
+    -fx-text-fill: #333333;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 4, 0, 2, 2);
+    -fx-min-width: 80;
+    -fx-alignment: center;
+}
+
+/* Leerer Tisch Text */
+.empty-table {
+    -fx-text-fill: white;
+    -fx-font-style: italic;
+    -fx-font-size: 12;
+}
+
+/* Button Styling */
+.button {
+    -fx-background-color: #4a90e2;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-padding: 6 12 6 12;
+    -fx-font-weight: bold;
+}
+
+.button:hover {
+    -fx-background-color: #357abd;
+    -fx-cursor: hand;
+}
+
+.delete-list-button {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-background-radius: 12;
+    -fx-min-width: 24;
+    -fx-pref-width: 24;
+    -fx-max-width: 24;
+    -fx-min-height: 24;
+    -fx-pref-height: 24;
+    -fx-max-height: 24;
+    -fx-padding: 0;
+    -fx-font-size: 12;
+    -fx-font-weight: bold;
+}
+
+.delete-list-button:hover {
+    -fx-background-color: #c0392b;
+}
+
+/* ListView Styling */
+.list-view {
+    -fx-background-color: white;
+    -fx-border-color: #dddddd;
+    -fx-border-radius: 5;
+}
+
+/* Tab Styling */
+.tab-pane {
+    -fx-background-color: transparent;
+}
+
+.tab {
+    -fx-background-color: #e0e0e0;
+    -fx-padding: 8 15 8 15;
+}
+
+.tab:selected {
+    -fx-background-color: #4a90e2;
+}
+
+.tab:selected .tab-label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* TextField Styling */
+.text-field {
+    -fx-background-color: white;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 5;
+    -fx-padding: 5;
+}
+
+/* ComboBox Styling */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 5;
+}
+
+/* ScrollPane Styling */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}

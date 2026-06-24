@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox styleClass="app-root" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.partyseatingplannerfx.SeatingController">
+
+    <Label text="PARTY SEATING PLANNER" styleClass="app-title" />
+    <Label text="Gästeverwaltung mit Algorithmen" styleClass="app-subtitle" />
+
+    <TabPane>
+
+        <Tab text="GAESTE">
+            <VBox>
+                <HBox>
+                    <TextField fx:id="guestNameField" promptText="Name" />
+                    <Button text="Hinzufuegen" onAction="#onAddGuest" />
+                </HBox>
+                <Button text="Sortieren (Merge Sort)" onAction="#onSortGuests" />
+                <Button text="Suchen (Binary Search)" onAction="#onSearchGuest" />
+                <Label fx:id="guestCountLabel" text="Alle Gäste: 0" styleClass="guest-count-label" />
+                <ListView fx:id="guestListView" />
+            </VBox>
+        </Tab>
+
+        <Tab text="BEZIEHUNGEN">
+            <VBox>
+                <HBox>
+                    <TextField fx:id="sourceField" promptText="Von" />
+                    <TextField fx:id="targetField" promptText="Zu" />
+                    <ComboBox fx:id="scoreComboBox" />
+                    <Button text="Speichern" onAction="#onAddRelationship" />
+                </HBox>
+                <ListView fx:id="relationshipListView" />
+                <Button text="Aktualisieren" onAction="#onRefreshRelationships" />
+            </VBox>
+        </Tab>
+
+        <Tab text="SITZPLAN">
+            <VBox>
+                <HBox>
+                    <TextField fx:id="anzahlTischeField" promptText="Tische" />
+                    <TextField fx:id="personenProTischField" promptText="Pro Tisch" />
+                    <Button text="Generieren" onAction="#onGenerateSeating" />
+                </HBox>
+                <ScrollPane>
+                    <VBox fx:id="seatingContainer" />
+                </ScrollPane>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+</VBox>
