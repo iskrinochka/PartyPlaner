@@ -4,10 +4,10 @@ public class Guest {
     // Name des Gastes.
     private String name;
 
-    // Nächster Gast in der doppelt verketteten Liste.
+    // next zeigt auf den Gast, der in der Liste danach kommt.
     private Guest next;
 
-    // Vorheriger Gast in der doppelt verketteten Liste.
+    // prev zeigt auf den Gast, der in der Liste davor kommt.
     private Guest prev;
 
     public Guest(String name) {

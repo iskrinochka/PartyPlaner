@@ -36,10 +36,12 @@ public class SeatingController {
     public void initialize() {
         // Das Datenmodell und die JavaFX-Listen werden vorbereitet.
         planner = new SeatingPlanner();
+        // ObservableLists sind Datenquellen für die sichtbaren ListViews.
         guestObservableList = FXCollections.observableArrayList();
         relationshipObservableList = FXCollections.observableArrayList();
 
         // Die sichtbaren Listen bekommen ihre Datenquellen.
+        // Wenn die ObservableList geändert wird, zeigt die ListView die neuen Daten.
         guestListView.setItems(guestObservableList);
         relationshipListView.setItems(relationshipObservableList);
 
@@ -105,7 +107,7 @@ public class SeatingController {
         planner.sortGuestsByName();
         refreshGuestList();
         clearSeating();
-        showMessage("Merge Sort: Gäste wurden sortiert (O(n log n))");
+        showMessage("Merge Sort: Gäste wurden sortiert)");
     }
 
     @FXML
@@ -124,6 +126,7 @@ public class SeatingController {
         Guest found = planner.binarySearch(name);
         if (found != null) {
             showMessage("Gast gefunden: " + found.getName());
+            // Der gefundene Name wird in der sichtbaren Liste markiert.
             guestListView.getSelectionModel().select(found.getName());
         } else {
             showAlert("Gast nicht gefunden: " + name);
@@ -195,6 +198,7 @@ public class SeatingController {
             return;
         }
 
+        // Map: Tischnummer -> Liste der Gäste an diesem Tisch.
         Map<Integer, List<Guest>> tischMap = planner.generateSeating(tische, personenProTisch);
 
         // Nach der Berechnung prüfen wir, ob wirklich alle Gäste sitzen.
@@ -216,7 +220,9 @@ public class SeatingController {
 
         int tableIndex = 0;
         for (Map.Entry<Integer, List<Guest>> entry : tischMap.entrySet()) {
+            // getKey() ist die echte Tischnummer aus der Map.
             int tableNum = entry.getKey() + 1;
+            // getValue() ist die Gästeliste für diesen Tisch.
             List<Guest> guests = entry.getValue();
 
             // Jeder Tisch bekommt seine eigene kleine Karte.
@@ -225,6 +231,7 @@ public class SeatingController {
             tableBox.setPadding(new Insets(15));
             tableBox.setPrefWidth(220);
             tableBox.setPrefHeight(280);
+            // tableIndex wird nur für wechselnde CSS-Farben benutzt.
             tableBox.getStyleClass().add("table-card-" + ((tableIndex % 7) + 1));
 
             // Tisch Titel
@@ -238,6 +245,7 @@ public class SeatingController {
             tableIndex++;
         }
 
+        // Die fertige Tisch-Box wird in den sichtbaren Bereich eingefügt.
         seatingContainer.getChildren().add(tischeBox);
     }
 
@@ -251,6 +259,7 @@ public class SeatingController {
         tableCenter.getStyleClass().add("plate-icon");
         tableCenter.setLayoutX(86);
         tableCenter.setLayoutY(58);
+        // Children sind alle Elemente, die im Pane sichtbar liegen.
         pane.getChildren().add(tableCenter);
 
         if (guests.isEmpty()) {
@@ -263,13 +272,16 @@ public class SeatingController {
             return pane;
         }
 
+        // Für jeden Gast werden x- und y-Koordinaten berechnet.
         double[][] positions = getSeatPositions(guests.size());
 
         // Jeder Gast bekommt eine feste Position am Tisch.
         for (int i = 0; i < guests.size(); i++) {
+            // i ist der Index des aktuellen Gastes in der Liste.
             Label guestLabel = createGuestLabel(guests.get(i).getName());
             guestLabel.setLayoutX(positions[i][0]);
             guestLabel.setLayoutY(positions[i][1]);
+            // Ohne add() wird das Label nicht angezeigt.
             pane.getChildren().add(guestLabel);
         }
 
@@ -292,13 +304,16 @@ public class SeatingController {
         double radiusY = guestCount == 2 ? 0 : 64;
 
         // Zwei Gäste sitzen links und rechts, sonst startet es oben.
+        // Das ist eine kurze if-else-Schreibweise.
         double startAngle = guestCount == 2 ? Math.PI : -Math.PI / 2;
 
         // Für jeden Gast wird ein Punkt auf dem Kreis berechnet.
         for (int i = 0; i < guestCount; i++) {
+            // i bestimmt, welcher Platz auf dem Kreis gerade berechnet wird.
             double angle = startAngle + (2 * Math.PI * i / guestCount);
 
             // Das Label wird mittig auf diesen Punkt gesetzt.
+            // cos berechnet die x-Richtung, sin berechnet die y-Richtung.
             positions[i][0] = centerX + radiusX * Math.cos(angle) - labelWidth / 2;
             positions[i][1] = centerY + radiusY * Math.sin(angle) - labelHeight / 2;
         }
@@ -308,6 +323,7 @@ public class SeatingController {
 
     private Label createGuestLabel(String name) {
         // Einheitliches Aussehen für einen Gast am Tisch.
+        // Ein Label ist ein sichtbares Textfeld mit dem Namen.
         Label label = new Label(name);
         label.setAlignment(Pos.CENTER);
         label.setPrefWidth(80);
@@ -358,6 +374,7 @@ public class SeatingController {
 
             @Override
             protected void updateItem(T item, boolean empty) {
+                // super ruft zuerst die normale JavaFX-Logik der ListCell auf.
                 super.updateItem(item, empty);
 
                 // Leere JavaFX-Zeilen bekommen keine Grafik.
@@ -391,6 +408,7 @@ public class SeatingController {
 
     private void refreshAllAfterDataChange() {
         // Nach Datenänderungen ist der alte Sitzplan nicht mehr aktuell.
+        // Deshalb werden Listen aktualisiert und der Sitzplan gelöscht.
         refreshGuestList();
         refreshRelationshipList();
         clearSeating();
@@ -398,6 +416,7 @@ public class SeatingController {
 
     private void clearSeating() {
         // Entfernt alle gezeichneten Tische aus der Oberfläche.
+        // clear() löscht alle Kinder im seatingContainer.
         seatingContainer.getChildren().clear();
     }
 

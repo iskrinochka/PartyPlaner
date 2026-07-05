@@ -338,7 +338,7 @@ public class SeatingPlanner {
         // Deshalb werden sie nur möglichst weit auseinander angezeigt.
         for (Relationship rel : relationships) {
             if (rel.getScore() <= -10) {
-                setzeGastNachVorneUndHinten(sortiert, rel.getSource(), rel.getTarget());
+                    setzeGastNachVorneUndHinten(sortiert, rel.getSource(), rel.getTarget());
             }
         }
 
